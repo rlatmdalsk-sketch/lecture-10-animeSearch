@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {useSearchParams} from "react-router";
 import styled from "styled-components";
 import AnimeCard from "../Components/AnimeCard.tsx";
+import BackButton from "../Components/BackButton.tsx";
 
 export type Anime = {
     mal_id: number;
@@ -54,6 +55,7 @@ function Search() {
 
     return <>
         <Wrapper>
+            <BackButton />
             <Title>Search Anime</Title>
             {loading && <p>Loading...</p>}
             

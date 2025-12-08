@@ -7,7 +7,7 @@ type Props = {
     image: string;
 }
 
-const Card = styled.a`
+const Card = styled(Link)`
     width: 180px;
     display: flex;
     flex-direction: column;
@@ -42,7 +42,7 @@ const Title = styled.div`
 
 function AnimeCard({ id, title, image }: Props) {
     return (
-        <Card to={`anime/${id}`}>
+        <Card to={`/anime/${id}`}>
             <Poster src={image} alt={title} />
             <Title>{title}</Title>
         </Card>
