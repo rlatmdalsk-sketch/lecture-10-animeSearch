@@ -36,12 +36,43 @@ const List = styled.div`
     justify-content: center;
 `
 
+const Form = styled.form`
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    gap: 10px;
+`;
+
+const Input = styled.input`
+    padding: 12px; 18px;
+    width: 260px;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #333;
+`
+
+const Button = styled.button`
+    padding: 12px 20px;
+    border-radius: 12px;
+    border:1px solid #333;
+    background: #222;
+    color:#fff;
+    cursor: pointer;
+`
+
+
 function Search() {
+    //useSearchParams는 배열을 반환하는데 useState와 똑같은 기능을 하는 녀석 2개반환
+    const [params,setParams] = useSearchParams();
+    const keyword = params.get("keyword") || "";
+
     const [result, setResult] = useState<Anime[]>([]);
     const [loading, setLoading] = useState(true);
+    const [query, setQuery] = useState(keyword) ||"";
 
-    const [params] = useSearchParams();
-    const keyword = params.get("keyword") || "";
+
 
     useEffect(() => {
         fetch(`https://api.jikan.moe/v4/anime?q=${keyword}`)
@@ -50,7 +81,7 @@ function Search() {
                 setLoading(false);
                 setResult(data.data);
             })
-    }, []);
+    }, [keyword]);
 
 
     return <>
@@ -58,6 +89,17 @@ function Search() {
             <BackButton />
             <Title>Search Anime</Title>
             {loading && <p>Loading...</p>}
+
+            <Form  onSubmit={(event) =>{
+                event.preventDefault()
+                setParams({keyword:query})
+
+            }}>
+                <Input placeholder={"Search Title..."} value={query}
+                onChange={event =>setQuery(event.target.value)}
+                />
+                <Button>Search</Button>
+            </Form>
             
             <List>
                 {result.map((item,index)=>{
