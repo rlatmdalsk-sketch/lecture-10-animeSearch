@@ -1,5 +1,5 @@
-import styled from "styled-components";
 import {Link} from "react-router";
+import {twMerge} from "tailwind-merge";
 
 type Props = {
     id: number;
@@ -7,45 +7,25 @@ type Props = {
     image: string;
 }
 
-const Card = styled(Link)`
-    width: 180px;
-    display: flex;
-    flex-direction: column;
-    color:#fff;
-    padding: 14px;
-    box-sizing: border-box;
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.2);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    
-    transition: 0.2s;
-    
-    height: 300px;
-    
-    &:hover {
-        transform: scale(1.05);
-    }
-`
 
-const Poster = styled.img`
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-    margin-bottom: 10px;
-`
-
-const Title = styled.div`
-    font-size: 15px;
-    text-align: center;
-`
-
-function AnimeCard({ id, title, image }: Props) {
+function AnimeCard({id, title, image}: Props) {
     return (
-        <Card to={`/anime/${id}`}>
-            <Poster src={image} alt={title} />
-            <Title>{title}</Title>
-        </Card>
+        <Link className={twMerge(
+            ["w-[180px]", "p-3.5", "box-border", "h-[300px]"],
+            ["flex", "flex-col"],
+            ["text-white", "border", "border-gray-800", "bg-gray-900", "rounded-lg"],
+            ["transition-all", "duration-200"],
+            ["hover:scale-[1.05]", "hover:shadow-xl"]
+        )}
+              to={`/anime/${id}`}>
+            <img className={twMerge(
+                ["w-full","h-full","rounded-md","mb-2.5"]
+            )}
+                src={image} alt={title}/>
+            <div className={twMerge(
+                "text-lg","text-center"
+            )}>{title}</div>
+        </Link>
     );
 }
 
