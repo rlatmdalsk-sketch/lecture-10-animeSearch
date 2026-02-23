@@ -53,9 +53,12 @@ function Detail() {
 
     // fetch 함수
     const fetchFn = (id: string) => {
-        fetch(`https://api.jikan.moe/v4/anime/${id}`)
+        return fetch(`https://api.jikan.moe/v4/anime/${id}`)
             .then(res => res.json())
-            .then((data: ApiResponse) => data.data)
+            .then((data: ApiResponse) => {
+                console.log(data.data);
+                return data.data
+            })
     }
 
     // useQuery 사용
